@@ -1106,9 +1106,10 @@ function respondToMentor(){
  localStorage.setItem(storageKey,JSON.stringify(conversation));
 
  reply.textContent=feedback;
- reply.hidden=false;
+reply.hidden=false;
 
- input.value="";
+input.value="";
+renderMentorConversationHistory();
 }
 
 function renderMentorConversationHistory(){
