@@ -1054,6 +1054,7 @@ function exportData(){
  URL.revokeObjectURL(url);
 }
  
+
 function respondToMentor(){
  const input=document.getElementById("mentor_dialogue_input");
  const reply=document.getElementById("mentor_dialogue_reply");
@@ -1066,13 +1067,41 @@ function respondToMentor(){
   return;
  }
 
+ const storageKey="aamush_pathways_mentor_conversation_v1";
+
+ let conversation=[];
+
+ try{
+  conversation=JSON.parse(localStorage.getItem(storageKey))||[];
+  if(!Array.isArray(conversation)) conversation=[];
+ }catch(error){
+  conversation=[];
+ }
+
+ const now=new Date().toISOString();
+
  const feedback="Thank you for sharing your thoughts, Gift. I have received your response. Take time to reflect on what you have written. Your willingness to express yourself is an important part of your preparation journey.";
+
+ conversation.push({
+  type:"student",
+  message:message,
+  timestamp:now
+ });
+
+ conversation.push({
+  type:"mentor",
+  message:feedback,
+  timestamp:now
+ });
+
+ localStorage.setItem(storageKey,JSON.stringify(conversation));
 
  reply.textContent=feedback;
  reply.hidden=false;
 
  input.value="";
 }
+
 
 renderCards();
 renderRatings();
