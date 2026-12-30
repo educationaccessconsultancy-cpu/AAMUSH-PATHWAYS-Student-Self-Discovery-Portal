@@ -1053,6 +1053,27 @@ function exportData(){
  a.href=url;a.download="AAMUSH-PATHWAYS-Student-Reflection.json";a.click();
  URL.revokeObjectURL(url);
 }
+ 
+function respondToMentor(){
+ const input=document.getElementById("mentor_dialogue_input");
+ const reply=document.getElementById("mentor_dialogue_reply");
+
+ const message=input.value.trim();
+
+ if(!message){
+  reply.textContent="Please write a response before sending.";
+  reply.hidden=false;
+  return;
+ }
+
+ const feedback="Thank you for sharing your thoughts, Gift. I have received your response. Take time to reflect on what you have written. Your willingness to express yourself is an important part of your preparation journey.";
+
+ reply.textContent=feedback;
+ reply.hidden=false;
+
+ input.value="";
+}
+
 renderCards();
 renderRatings();
 renderGoals();
