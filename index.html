@@ -429,7 +429,38 @@ textarea{min-height:85px;resize:vertical;line-height:1.6}
   </button>
  </div>
 
- <div class="notice">
+ 
+<div class="card">
+ <div class="card-title">Your conversation with the mentor</div>
+ <h2>Tell me what is on your mind, Gift.</h2>
+
+ <p>
+  I have introduced the programme and explained why we are
+  here. Now I would like to hear from you. There is no
+  perfect answer. Start wherever you feel comfortable.
+ </p>
+
+ <label for="mentor_dialogue_input">Your response</label>
+
+ <textarea
+  id="mentor_dialogue_input"
+  data-key="mentor_dialogue_input"
+  rows="4"
+  placeholder="Write your response to your mentor here..."></textarea>
+
+ <button class="primary" type="button" onclick="respondToMentor()">
+  Send my response →
+ </button>
+
+ <div
+  id="mentor_dialogue_reply"
+  class="notice"
+  role="status"
+  aria-live="polite"
+  hidden>
+ </div>
+</div>
+
   <strong>A note about your responses:</strong>
   Your entries are saved in this browser on this device.
   This demonstration portal is not a secure clinical record
