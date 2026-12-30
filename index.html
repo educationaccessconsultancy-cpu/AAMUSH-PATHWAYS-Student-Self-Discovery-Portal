@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b32">
+<title>AAMUSH PATHWAYS | My Life, My Choices, My Future</title>
+<style>
+:root{
+ --navy:#101b32;--navy2:#192945;--gold:#d6ad57;
+ --bg:#f3f5f8;--white:#fff;--ink:#243249;
+ --muted:#718096;--line:#e3e8ef;--green:#278363;
+ --blue:#3266a4;--red:#b54c4c;--shadow:0 8px 28px rgba(20,35,60,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.sidebar{
+ position:fixed;inset:0 auto 0 0;width:260px;background:var(--navy);
+ color:white;z-index:20;overflow-y:auto;display:flex;flex-direction:column;
+ border-right:1px solid #293956
+}
+.brand{padding:23px 20px 19px;border-bottom:1px solid #34415a}
+.brand-mark{display:flex;align-items:center;gap:11px}
+.brand-symbol{width:42px;height:42px;border:2px solid var(--gold);border-radius:12px;
+ display:grid;place-items:center;color:var(--gold);font-size:20px;font-weight:800}
+.brand h1{font-size:19px;letter-spacing:2px;margin:0;color:white}
+.brand small{color:#c2cbd8;letter-spacing:2px;font-size:9px}
+.brand-tag{font-size:10px;color:var(--gold);margin-top:13px;letter-spacing:1.5px}
+.nav{padding:13px 10px;flex:1}
+.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1.7px;
+ color:#8998ae;padding:13px 10px 7px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+ border:0;background:transparent;color:#d0d9e5;padding:11px 10px;
+ border-radius:8px;margin:2px 0;font-size:12px;line-height:1.35}
+.nav button:hover{background:#243653;color:white}
+.nav button.active{background:#2a3d5b;color:white;border-left:3px solid var(--gold)}
+.nav-icon{width:20px;text-align:center;color:var(--gold);font-size:16px}
+.nav-footer{padding:16px 18px;border-top:1px solid #34415a;color:#aab7c9;font-size:10px;line-height:1.7}
+.main{margin-left:260px;min-height:100vh}
+.topbar{height:58px;background:white;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;padding:0 27px;
+ position:sticky;top:0;z-index:10}
+.breadcrumb{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.top-status{font-size:10px;color:var(--green);background:#e9f5ef;padding:7px 10px;border-radius:20px}
+.menu-toggle{display:none;border:0;background:none;font-size:22px;color:var(--navy)}
+.content{max-width:1160px;margin:auto;padding:27px}
+.page{display:none}.page.active{display:block}
+.eyebrow{font-size:10px;color:#9a7734;letter-spacing:1.7px;font-weight:700;text-transform:uppercase}
+h2{font-size:26px;color:var(--navy);margin:9px 0 7px;line-height:1.2}
+h3{font-size:17px;color:var(--navy);margin:0 0 8px}
+h4{font-size:13px;color:var(--navy);margin:0 0 8px}
+p{line-height:1.7}
+.muted{color:var(--muted)}
+.intro{color:#59687c;max-width:800px;line-height:1.7}
+.hero{background:linear-gradient(120deg,#101b32,#243a5c);color:white;
+ padding:29px;border-radius:14px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"A";position:absolute;right:25px;top:-45px;font-size:190px;
+ color:rgba(255,255,255,.035);font-weight:900}
+.hero h2{color:white;font-size:32px;max-width:650px}
+.hero p{max-width:650px;color:#d2dbe8}
+.hero .eyebrow{color:var(--gold)}
+.hero-tag{display:inline-block;border:1px solid #6d7790;border-radius:30px;
+ padding:7px 12px;font-size:10px;color:#f0d18b;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.stat{font-size:28px;color:var(--navy);font-weight:750;margin:7px 0}
+.stat-label{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#e9edf2;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--gold);width:0%;transition:width .2s}
+.module-card{display:flex;flex-direction:column;gap:9px;min-height:155px}
+.module-card .symbol{font-size:23px;color:#a27c36}
+.module-card h3{font-size:14px;margin:0}
+.module-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.55}
+.module-card button{margin-top:auto;align-self:flex-start}
+.btn{border:0;border-radius:7px;padding:10px 15px;background:var(--navy);
+ color:white;font-size:11px;font-weight:650}
+.btn:hover{background:#2a4267}
+.btn.gold{background:var(--gold);color:#18233a}
+.btn.light{background:#edf1f6;color:var(--navy)}
+.btn.outline{background:white;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:#f9eded;color:var(--red)}
+.btn.small{padding:8px 11px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;margin:15px 0}
+.callout{padding:15px 17px;border-left:3px solid var(--gold);background:#fffaf0;
+ border-radius:5px;color:#5c513c;line-height:1.7;margin:15px 0}
+.info{padding:14px;background:#eef4fa;border-radius:8px;color:#3b5878;line-height:1.6;margin:12px 0}
+.warning{padding:14px;background:#fff3ed;border-radius:8px;color:#874d39;line-height:1.6;margin:12px 0}
+.question{padding:16px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.question label,.field-label{display:block;font-weight:650;color:#26364d;font-size:12px;margin-bottom:9px;line-height:1.5}
+.question .hint{font-size:10px;color:var(--muted);margin:-3px 0 9px}
+input[type=text],input[type=date],textarea,select{
+ width:100%;border:1px solid #dce2ea;background:#fff;border-radius:7px;
+ padding:11px;color:var(--ink);outline:none
+}
+input:focus,textarea:focus,select:focus{border-color:#7897bb;box-shadow:0 0 0 3px #eaf1f9}
+textarea{min-height:85px;resize:vertical;line-height:1.6}
+.options{display:flex;gap:8px;flex-wrap:wrap}
+.option{display:flex;align-items:center;gap:6px;border:1px solid var(--line);
+ padding:8px 10px;border-radius:7px;font-size:11px;color:#46566b;cursor:pointer}
+.option:has(input:checked){background:#edf3f9;border-color:#7594b7;color:#203a5b}
+.option input{accent-color:#345b87}
+.rating-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.rating-row input{width:100%;accent-color:#b28b43}
+.rating-value{min-width:38px;text-align:center;font-weight:750;color:var(--navy)}
+.rating-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:4px}
+.scale-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.scale-grid label{position:relative}
+.scale-grid input{position:absolute;opacity:0}
+.scale-grid span{display:grid;place-items:center;background:#f0f2f5;border-radius:5px;
+ height:34px;font-size:11px;cursor:pointer}
+.scale-grid input:checked+span{background:var(--navy);color:white}
+.day-row{display:grid;grid-template-columns:75px 1fr auto;gap:12px;align-items:center;
+ padding:13px 0;border-bottom:1px solid var(--line)}
+.day-date{font-size:10px;color:#9a7734;font-weight:700}
+.day-title{font-size:12px;font-weight:700;color:var(--navy)}
+.day-desc{font-size:10px;color:var(--muted);margin-top:4px}
+.tag{background:#edf1f5;border-radius:20px;padding:5px 9px;font-size:9px;color:#506078}
+.field{margin:13px 0}
+.field small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.footer-note{font-size:10px;color:var(--muted);border-top:1px solid var(--line);
+ padding-top:15px;margin-top:25px;line-height:1.7}
+.report-block{border-bottom:1px solid var(--line);padding:13px 0;break-inside:avoid}
+.report-block strong{font-size:11px;display:block;margin-bottom:5px}
+.report-block p{font-size:12px;white-space:pre-wrap;margin:0;color:#4e5b6e}
+.empty{color:var(--muted);font-style:italic;font-size:11px}
+.hide{display:none!important}
+.overlay{display:none}
+@media(max-width:850px){
+ .sidebar{width:235px;transform:translateX(-100%);transition:transform .2s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-toggle{display:block}
+ .overlay.show{display:block;position:fixed;inset:0;background:#0a142b88;z-index:15}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content{padding:19px}
+}
+@media(max-width:520px){
+ .grid,.grid.two{grid-template-columns:1fr}
+ .content{padding:14px}
+ .topbar{padding:0 13px}
+ .hero{padding:22px}
+ .hero h2{font-size:26px}
+ .section-head{flex-direction:column}
+ .day-row{grid-template-columns:58px 1fr}
+ .day-row .tag{grid-column:2;justify-self:start}
+ .scale-grid{gap:3px}
+ .scale-grid span{height:30px;font-size:9px}
+}
+@media print{
+ .sidebar,.topbar,.no-print,.actions{display:none!important}
+ .main{margin:0}
+ .content{padding:0;max-width:none}
+ body{background:white}
+ .page{display:none!important}
+ #report.page{display:block!important}
+ .card,.panel{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-mark">
+   <div class="brand-symbol">A</div>
+   <div><h1>AAMUSH</h1><small>PATHWAYS</small></div>
+  </div>
+  <div class="brand-tag">STUDENT SELF-DISCOVERY</div>
+ </div>
+ <nav class="nav">
+  <div class="nav-label">My command space</div>
+  <button class="active" data-page="home"><span class="nav-icon">⌂</span>Student Dashboard</button>
+  <div class="nav-label">My self-discovery journey</div>
+  <button data-page="identity"><span class="nav-icon">◉</span>Meet Yourself</button>
+  <button data-page="academic"><span class="nav-icon">▦</span>My Academic Journey</button>
+  <button data-page="behaviour"><span class="nav-icon">◇</span>My Decisions & Behaviour</button>
+  <button data-page="friends"><span class="nav-icon">♧</span>My Friends & Environment</button>
+  <button data-page="family"><span class="nav-icon">♡</span>My Family & Responsibilities</button>
+  <button data-page="emotional"><span class="nav-icon">◎</span>My Emotional World</button>
+  <button data-page="future"><span class="nav-icon">✧</span>My Dreams & Future</button>
+  <button data-page="agreement"><span class="nav-icon">⚑</span>My Transformation Agreement</button>
+  <div class="nav-label">My preparation</div>
+  <button data-page="programme"><span class="nav-icon">▤</span>Five-Day Preparation</button>
+  <button data-page="report"><span class="nav-icon">◷</span>My Reflection Report</button>
+ </nav>
+ <div class="nav-footer">
+  AAMUSH TECHNOLOGIES<br>
+  Independent student environment · v1.0<br>
+  <span style="color:#d6ad57">Discover. Rebuild. Realise.</span>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px">
+   <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+   <div class="breadcrumb" id="breadcrumb">AAMUSH PATHWAYS / STUDENT DASHBOARD</div>
+  </div>
+  <div class="top-status" id="saveStatus">● Your progress is saved on this device</div>
+ </header>
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="home">
+  <div class="hero">
+   <div class="eyebrow">Your personal development journey</div>
+   <h2>My Life. My Choices. My Future.</h2>
+   <p>Discover who you are, understand the decisions that have shaped your journey, and prepare to take responsibility for the person you want to become.</p>
+   <div class="hero-tag">AAMUSH PATHWAYS · 2–6 JANUARY 2027</div>
+  </div>
+  <div class="section-head">
+   <div><div class="eyebrow">Welcome to your workspace</div><h2 id="welcomeName">Welcome, Gift.</h2>
+   <p class="intro">This is your personal space to think, reflect and prepare. Your honest participation matters more than perfect answers.</p></div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="stat" id="completedCount">0/9</div><div class="stat-label">Completed reflection modules</div><div class="progress"><span id="mainProgress"></span></div></div>
+   <div class="card"><div class="stat" id="answerCount">0</div><div class="stat-label">Questions with responses</div></div>
+   <div class="card"><div class="stat" id="goalCount">0</div><div class="stat-label">Personal change commitments</div></div>
+  </div>
+  <div class="panel">
+   <div class="eyebrow">Begin with honesty</div>
+   <h3>Your preparation is not a competition.</h3>
+   <p class="intro">You do not have to impress anyone. You do not need to pretend that everything is fine. Use this opportunity to examine your experiences, recognise your strengths, understand your challenges and identify the support you need.</p>
+   <div class="callout"><strong>Remember:</strong> A mistake is something you can learn from. It does not define your entire identity or determine your future.</div>
+   <div class="actions"><button class="btn gold" onclick="showPage('identity')">Begin my self-discovery →</button><button class="btn light" onclick="showPage('programme')">View five-day preparation</button></div>
+  </div>
+  <div class="eyebrow">Your reflection modules</div>
+  <h3 style="margin:8px 0 14px">Explore your journey</h3>
+  <div class="grid" id="moduleCards"></div>
+  <div class="panel">
+   <h3>Five days. One opportunity to rebuild.</h3>
+   <div class="day-row"><div class="day-date">02 JAN</div><div><div class="day-title">Understanding Myself</div><div class="day-desc">Identity, personal history and self-awareness.</div></div><span class="tag">Day 1</span></div>
+   <div class="day-row"><div class="day-date">03 JAN</div><div><div class="day-title">Rebuilding Myself</div><div class="day-desc">Behaviour, discipline and personal responsibility.</div></div><span class="tag">Day 2</span></div>
+   <div class="day-row"><div class="day-date">04 JAN</div><div><div class="day-title">Reclaiming My Education</div><div class="day-desc">Academic reflection and educational recovery.</div></div><span class="tag">Day 3</span></div>
+   <div class="day-row"><div class="day-date">05 JAN</div><div><div class="day-title">Relationships, Trust & Direction</div><div class="day-desc">Family, friendships and social environment.</div></div><span class="tag">Day 4</span></div>
+   <div class="day-row"><div class="day-date">06 JAN</div><div><div class="day-title">My Future, My Responsibility</div><div class="day-desc">Personal goals, commitments and continuity.</div></div><span class="tag">Day 5</span></div>
+  </div>
+  <div class="footer-note">This is your personal reflection space. Answer truthfully, take your time and ask for support when you need it.</div>
+ </section>
+
+ <!-- IDENTITY -->
+ <section class="page" id="identity">
+  <div class="eyebrow">Module 01 · Self-awareness</div>
+  <h2>Meet Yourself</h2>
+  <p class="intro">Before examining what has happened in your life, take time to understand who you are today. Recognise your strengths, your challenges and the person you want to become.</p>
+  <div class="callout">You are more than your academic results, your mistakes or other people's opinions. Honest self-awareness helps you identify what needs attention.</div>
+  <div class="panel">
+   <h3>My personal identity</h3>
+   <div class="field"><label class="field-label">What name would you like us to use?</label><input type="text" data-key="studentName" placeholder="Your preferred name"></div>
+   <div class="field"><label class="field-label">How would you describe yourself to someone who has never met you?</label><textarea data-key="identity_description" placeholder="Describe yourself honestly..."></textarea></div>
+   <div class="field"><label class="field-label">What are three things you genuinely like about yourself?</label><textarea data-key="identity_strengths" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+   <div class="field"><label class="field-label">What are three things about yourself that you know need improvement?</label><textarea data-key="identity_improvements"></textarea></div>
+   <div class="field"><label class="field-label">Are you becoming the person you once imagined you would become?</label><div class="options"><label class="option"><input type="radio" name="identity_future" value="Yes"> Yes</label><label class="option"><input type="radio" name="identity_future" value="Partly"> Partly</label><label class="option"><input type="radio" name="identity_future" value="No"> No</label><label class="option"><input type="radio" name="identity_future" value="Not sure"> Not sure</label></div></div>
+   <div class="field"><label class="field-label">What do you think your parents see when they look at you?</label><textarea data-key="identity_parents"></textarea></div>
+   <div class="field"><label class="field-label">What do your teachers see?</label><textarea data-key="identity_teachers"></textarea></div>
+   <div class="field"><label class="field-label">What do your friends see?</label><textarea data-key="identity_friends"></textarea></div>
+   <div class="field"><label class="field-label">What do you see when you honestly examine yourself?</label><textarea data-key="identity_mirror"></textarea></div>
+   <div class="field"><label class="field-label">What is one truth about yourself that you have been avoiding?</label><textarea data-key="identity_truth"></textarea></div>
+  </div>
+  <div class="panel"><h3>Rate yourself honestly</h3><p class="muted">1 means you need substantial improvement. 10 means this is a consistent strength. There are no marks for choosing a high number.</p><div id="identityRatings"></div></div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('identity');showPage('academic')">Save and continue →</button><button class="btn light" onclick="showPage('home')">Dashboard</button></div>
+ </section>
+
+ <!-- ACADEMIC -->
+ <section class="page" id="academic">
+  <div class="eyebrow">Module 02 · Educational reflection</div>
+  <h2>My Academic Journey</h2>
+  <p class="intro">Your academic journey has a history. Understanding what changed, when it changed and why it changed is an important step towards rebuilding your education.</p>
+  <div class="callout">This section is not designed to accuse you. It is designed to help you distinguish what happened, what you contributed, what affected you and what you can change now.</div>
+  <div class="panel">
+   <h3>Understanding my academic history</h3>
+   <div class="field"><label class="field-label">How would you describe yourself as a student in Form One?</label><textarea data-key="academic_form1"></textarea></div>
+   <div class="field"><label class="field-label">What helped you perform well at that stage?</label><textarea data-key="academic_success"></textarea></div>
+   <div class="field"><label class="field-label">What ambitions did you have when you first entered secondary school?</label><textarea data-key="academic_ambitions"></textarea></div>
+   <div class="field"><label class="field-label">What do you remember about your academic performance in Form Two?</label><textarea data-key="academic_form2"></textarea></div>
+   <div class="field"><label class="field-label">When did you first notice that your academic performance or engagement was changing?</label><textarea data-key="academic_turning"></textarea></div>
+   <div class="field"><label class="field-label">What do you believe contributed to the change?</label><textarea data-key="academic_causes" placeholder="Consider study habits, friendships, motivation, school environment, personal difficulties and other factors."></textarea></div>
+   <div class="field"><label class="field-label">Did you stop studying as consistently as before?</label><div class="options"><label class="option"><input type="radio" name="academic_study" value="Yes"> Yes</label><label class="option"><input type="radio" name="academic_study" value="No"> No</label><label class="option"><input type="radio" name="academic_study" value="Sometimes"> Sometimes</label><label class="option"><input type="radio" name="academic_study" value="Unsure"> Unsure</label></div></div>
+   <div class="field"><label class="field-label">Did you begin spending more time with friends than on your studies?</label><textarea data-key="academic_friends"></textarea></div>
+   <div class="field"><label class="field-label">Were there subjects you found difficult but did not seek help with?</label><textarea data-key="academic_subjects"></textarea></div>
+   <div class="field"><label class="field-label">Did you ever deliberately avoid studying or perform below your ability? If so, what was happening?</label><textarea data-key="academic_avoid"></textarea></div>
+   <div class="field"><label class="field-label">Did you ever hide academic difficulties or give explanations that were not entirely truthful?</label><textarea data-key="academic_hiding"></textarea></div>
+   <div class="field"><label class="field-label">Did peer pressure, emotional difficulties or other circumstances affect your studies?</label><textarea data-key="academic_pressure"></textarea></div>
+   <div class="field"><label class="field-label">What do you think you could have done differently?</label><textarea data-key="academic_different"></textarea></div>
+   <div class="field"><label class="field-label">What do you need most to rebuild your academic performance?</label><textarea data-key="academic_rebuild"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>My academic timeline</h3>
+   <p class="muted">Record what you remember. You can identify uncertainty instead of guessing.</p>
+   <div class="field"><label class="field-label">Form One: What was I doing correctly?</label><textarea data-key="timeline_form1"></textarea></div>
+   <div class="field"><label class="field-label">Beginning of Form Two: What started changing?</label><textarea data-key="timeline_begin"></textarea></div>
+   <div class="field"><label class="field-label">Middle of Form Two: What decisions or circumstances affected me?</label><textarea data-key="timeline_middle"></textarea></div>
+   <div class="field"><label class="field-label">End of Form Two: What were the consequences?</label><textarea data-key="timeline_end"></textarea></div>
+   <div class="field"><label class="field-label">School transitions and interviews: What happened, and how did I respond?</label><textarea data-key="timeline_transition"></textarea></div>
+   <div class="field"><label class="field-label">Present: Where am I academically, and what needs to happen next?</label><textarea data-key="timeline_present"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>The turning-point reflection</h3>
+   <div class="field"><label class="field-label">What is the biggest mistake you believe you made in your academic journey?</label><textarea data-key="turning_mistake"></textarea></div>
+   <div class="field"><label class="field-label">What opportunities do you believe you lost?</label><textarea data-key="turning_opportunities"></textarea></div>
+   <div class="field"><label class="field-label">If you had maintained your earlier discipline, where might you be today?</label><textarea data-key="turning_alternative"></textarea></div>
+   <div class="field"><label class="field-label">What are you prepared to do to recover?</label><textarea data-key="turning_recovery"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('academic');showPage('behaviour')">Save and continue →</button><button class="btn light" onclick="showPage('home')">Dashboard</button></div>
+ </section>
+
+ <!-- BEHAVIOUR -->
+ <section class="page" id="behaviour">
+  <div class="eyebrow">Module 03 · Personal accountability</div>
+  <h2>My Decisions and Behaviour</h2>
+  <p class="intro">Your behaviour is shaped by many influences, but you can learn to examine your decisions and take responsibility for the choices within your control.</p>
+  <div class="panel">
+   <h3>Examining my habits</h3>
+   <div class="field"><label class="field-label">Do you normally think about the consequences before acting?</label><textarea data-key="behaviour_consequences"></textarea></div>
+   <div class="field"><label class="field-label">How do you respond when someone corrects you?</label><textarea data-key="behaviour_correction"></textarea></div>
+   <div class="field"><label class="field-label">Do you accept responsibility when you make a mistake?</label><textarea data-key="behaviour_responsibility"></textarea></div>
+   <div class="field"><label class="field-label">Do you sometimes blame other people for decisions you have made?</label><textarea data-key="behaviour_blame"></textarea></div>
+   <div class="field"><label class="field-label">Have you broken promises made to your parents or teachers? What happened?</label><textarea data-key="behaviour_promises"></textarea></div>
+   <div class="field"><label class="field-label">Have you avoided responsibilities even when you knew they were important?</label><textarea data-key="behaviour_avoid"></textarea></div>
+   <div class="field"><label class="field-label">How do you normally use your free time?</label><textarea data-key="behaviour_time"></textarea></div>
+   <div class="field"><label class="field-label">What habits currently prevent you from achieving your ambitions?</label><textarea data-key="behaviour_habits"></textarea></div>
+   <div class="field"><label class="field-label">What do you do when you are asked to complete a task you do not enjoy?</label><textarea data-key="behaviour_tasks"></textarea></div>
+   <div class="field"><label class="field-label">What is one behaviour you need to stop, one you need to start and one you need to maintain?</label><textarea data-key="behaviour_three" placeholder="Stop...&#10;Start...&#10;Maintain..."></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>My accountability exercise</h3>
+   <p class="muted">Choose an experience you are comfortable reflecting on. You do not have to disclose sensitive information in this portal.</p>
+   <div class="field"><label class="field-label">One decision I regret is...</label><textarea data-key="account_decision"></textarea></div>
+   <div class="field"><label class="field-label">At the time, I was thinking...</label><textarea data-key="account_thinking"></textarea></div>
+   <div class="field"><label class="field-label">The circumstances or influences involved were...</label><textarea data-key="account_context"></textarea></div>
+   <div class="field"><label class="field-label">The consequences I recognise were...</label><textarea data-key="account_consequences"></textarea></div>
+   <div class="field"><label class="field-label">What I could have done differently was...</label><textarea data-key="account_alternative"></textarea></div>
+   <div class="field"><label class="field-label">What I have learned is...</label><textarea data-key="account_learning"></textarea></div>
+   <div class="field"><label class="field-label">What I will do differently next time is...</label><textarea data-key="account_change"></textarea></div>
+  </div>
+  <div class="panel"><h3>My behavioural self-rating</h3><div id="behaviourRatings"></div></div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('behaviour');showPage('friends')">Save and continue →</button></div>
+ </section>
+
+ <!-- FRIENDS -->
+ <section class="page" id="friends">
+  <div class="eyebrow">Module 04 · Social environment</div>
+  <h2>My Friends and Social Environment</h2>
+  <p class="intro">Friendships can support growth, learning and confidence. They can also influence decisions in ways that are not always helpful. Learn to recognise the difference.</p>
+  <div class="callout">This is not an instruction to reject everyone around you. It is an opportunity to understand the influence of relationships and develop healthy boundaries.</div>
+  <div class="panel">
+   <h3>Understanding my friendships</h3>
+   <div class="field"><label class="field-label">Who are the people you spend most of your time with? You may describe them without naming them.</label><textarea data-key="friends_people"></textarea></div>
+   <div class="field"><label class="field-label">What attracted you to these friendships?</label><textarea data-key="friends_attraction"></textarea></div>
+   <div class="field"><label class="field-label">What do you normally do when you spend time together?</label><textarea data-key="friends_activities"></textarea></div>
+   <div class="field"><label class="field-label">Do your friends take education and personal development seriously?</label><textarea data-key="friends_education"></textarea></div>
+   <div class="field"><label class="field-label">Do your friends encourage you to improve yourself?</label><textarea data-key="friends_encourage"></textarea></div>
+   <div class="field"><label class="field-label">Have you ever done something you knew was wrong because your friends were doing it?</label><textarea data-key="friends_pressure"></textarea></div>
+   <div class="field"><label class="field-label">Have you ever hidden something from your parents because you wanted to protect a friendship?</label><textarea data-key="friends_hidden"></textarea></div>
+   <div class="field"><label class="field-label">Have you ever felt uncomfortable disagreeing with your friends?</label><textarea data-key="friends_disagree"></textarea></div>
+   <div class="field"><label class="field-label">Do you feel pressured to behave in a particular way to remain accepted?</label><textarea data-key="friends_acceptance"></textarea></div>
+   <div class="field"><label class="field-label">Have your friendships changed your attitude towards school or studying?</label><textarea data-key="friends_school"></textarea></div>
+   <div class="field"><label class="field-label">Are you afraid of losing particular friendships if you change your behaviour?</label><textarea data-key="friends_loss"></textarea></div>
+   <div class="field"><label class="field-label">What qualities should a good friend possess?</label><textarea data-key="friends_quality"></textarea></div>
+   <div class="field"><label class="field-label">What kind of friends do you need around you during the next three years?</label><textarea data-key="friends_future"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>Evaluate the influence of your social environment</h3>
+   <div id="friendRatings"></div>
+   <div class="field"><label class="field-label">What boundaries do you need to establish in your friendships?</label><textarea data-key="friends_boundaries"></textarea></div>
+   <div class="field"><label class="field-label">How can you become a positive influence on your own friends?</label><textarea data-key="friends_positive"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('friends');showPage('family')">Save and continue →</button></div>
+ </section>
+
+ <!-- FAMILY -->
+ <section class="page" id="family">
+  <div class="eyebrow">Module 05 · Relationships and responsibility</div>
+  <h2>My Family and Responsibilities</h2>
+  <p class="intro">Your decisions can affect the people who support and care for you. Understanding these effects can help you rebuild trust and develop responsibility.</p>
+  <div class="callout">You are not responsible for managing adults' emotions. You are responsible for reflecting on your own actions, communicating honestly and doing your part to build healthy relationships.</div>
+  <div class="panel">
+   <h3>Understanding my family relationships</h3>
+   <div class="field"><label class="field-label">What sacrifices do you recognise that your mother or caregivers have made for your education?</label><textarea data-key="family_sacrifices"></textarea></div>
+   <div class="field"><label class="field-label">How do you think your mother feels when she receives disappointing academic news?</label><textarea data-key="family_mother"></textarea></div>
+   <div class="field"><label class="field-label">Have your decisions affected the trust between you and your family?</label><textarea data-key="family_trust"></textarea></div>
+   <div class="field"><label class="field-label">Have you considered the financial and practical implications of changing schools?</label><textarea data-key="family_costs"></textarea></div>
+   <div class="field"><label class="field-label">Have you noticed changes in how your family communicates with you?</label><textarea data-key="family_communication"></textarea></div>
+   <div class="field"><label class="field-label">Have you noticed that people close to your family are concerned about your progress?</label><textarea data-key="family_others"></textarea></div>
+   <div class="field"><label class="field-label">How do you feel when people ask about your education?</label><textarea data-key="family_questions"></textarea></div>
+   <div class="field"><label class="field-label">What would rebuilding trust look like through your actions?</label><textarea data-key="family_rebuild"></textarea></div>
+   <div class="field"><label class="field-label">What responsibilities should you begin taking independently?</label><textarea data-key="family_independent"></textarea></div>
+   <div class="field"><label class="field-label">What would you like your mother or caregivers to understand about your experience?</label><textarea data-key="family_understand"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>Imagine this conversation</h3>
+   <div class="callout">Imagine that one day your mother asks: "What happened to the young person who was once so determined to succeed?"</div>
+   <div class="field"><label class="field-label">What would you tell her?</label><textarea data-key="family_question_one"></textarea></div>
+   <div class="callout">If you were given the opportunity to rebuild trust through your actions rather than promises, what would you do differently?</div>
+   <div class="field"><label class="field-label">My answer</label><textarea data-key="family_question_two"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('family');showPage('emotional')">Save and continue →</button></div>
+ </section>
+
+ <!-- EMOTIONAL -->
+ <section class="page" id="emotional">
+  <div class="eyebrow">Module 06 · Emotional awareness</div>
+  <h2>My Emotional World</h2>
+  <p class="intro">Understanding your feelings is part of understanding your decisions. You deserve a safe opportunity to identify what you are experiencing and what support you may need.</p>
+  <div class="info">You may write only what you feel comfortable sharing here. If something is private or difficult to explain, you can request a confidential conversation with an authorised facilitator.</div>
+  <div class="panel">
+   <h3>Understanding how I feel</h3>
+   <div class="field"><label class="field-label">Are you happy with your life at present? Why or why not?</label><textarea data-key="emotion_happy"></textarea></div>
+   <div class="field"><label class="field-label">Do you sometimes feel misunderstood?</label><textarea data-key="emotion_understood"></textarea></div>
+   <div class="field"><label class="field-label">Do you find it difficult to talk about your problems?</label><textarea data-key="emotion_talk"></textarea></div>
+   <div class="field"><label class="field-label">Do you sometimes feel angry, frustrated or worried without understanding why?</label><textarea data-key="emotion_anger"></textarea></div>
+   <div class="field"><label class="field-label">Do you feel pressure to impress other people?</label><textarea data-key="emotion_impress"></textarea></div>
+   <div class="field"><label class="field-label">Do you sometimes compare yourself with your peers and feel inadequate?</label><textarea data-key="emotion_compare"></textarea></div>
+   <div class="field"><label class="field-label">Have you experienced bullying, rejection, humiliation or exclusion?</label><textarea data-key="emotion_bullying"></textarea></div>
+   <div class="field"><label class="field-label">Do you sometimes struggle with concentration or motivation?</label><textarea data-key="emotion_concentration"></textarea></div>
+   <div class="field"><label class="field-label">Are there difficulties in your life that you have not found a way to discuss with a trusted adult?</label><textarea data-key="emotion_private"></textarea></div>
+   <div class="field"><label class="field-label">Do you feel that you have disappointed yourself? What makes you feel this way?</label><textarea data-key="emotion_disappointed"></textarea></div>
+   <div class="field"><label class="field-label">What worries you most about your future?</label><textarea data-key="emotion_worry"></textarea></div>
+   <div class="field"><label class="field-label">What kind of support would make it easier for you to move forward?</label><textarea data-key="emotion_support"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>Request a private conversation</h3>
+   <p class="muted">You do not have to explain sensitive matters in this form.</p>
+   <div class="field"><label class="option"><input type="checkbox" data-key="request_private" value="Yes"> I would like to speak privately with an authorised facilitator.</label></div>
+   <div class="field"><label class="field-label">Optional: Is there a general subject you would like help discussing?</label><textarea data-key="private_subject" placeholder="You may leave this blank."></textarea></div>
+   <div class="warning">If you are in immediate danger or someone is hurting you, tell a trusted adult or seek appropriate local emergency support. Do not wait for this portal to be reviewed.</div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('emotional');showPage('future')">Save and continue →</button></div>
+ </section>
+
+ <!-- FUTURE -->
+ <section class="page" id="future">
+  <div class="eyebrow">Module 07 · Aspirations and direction</div>
+  <h2>My Dreams and Future</h2>
+  <p class="intro">Your future is not determined by one difficult period. It will be influenced by the decisions, habits and support you build from this point onwards.</p>
+  <div class="panel">
+   <h3>The person I want to become</h3>
+   <div class="field"><label class="field-label">What kind of person do you want to become by age 20?</label><textarea data-key="future_person"></textarea></div>
+   <div class="field"><label class="field-label">What careers or professional areas interest you?</label><textarea data-key="future_career"></textarea></div>
+   <div class="field"><label class="field-label">What qualifications or educational achievements will you need?</label><textarea data-key="future_qualifications"></textarea></div>
+   <div class="field"><label class="field-label">Which subjects must you improve in?</label><textarea data-key="future_subjects"></textarea></div>
+   <div class="field"><label class="field-label">What academic results do you want to work towards?</label><textarea data-key="future_results"></textarea></div>
+   <div class="field"><label class="field-label">What habits must you develop?</label><textarea data-key="future_habits"></textarea></div>
+   <div class="field"><label class="field-label">What distractions or unhelpful influences must you learn to manage?</label><textarea data-key="future_distractions"></textarea></div>
+   <div class="field"><label class="field-label">What effort or sacrifices are you willing to make?</label><textarea data-key="future_effort"></textarea></div>
+   <div class="field"><label class="field-label">What might happen if you continue with your current habits?</label><textarea data-key="future_current"></textarea></div>
+   <div class="field"><label class="field-label">What could your life look like if you became more disciplined and focused?</label><textarea data-key="future_disciplined"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>A message to my future self</h3>
+   <div class="field"><label class="field-label">Imagine reading this message three years from now. What do you want your future self to remember about the decisions you are making today?</label><textarea data-key="future_letter" style="min-height:140px"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('future');showPage('agreement')">Save and continue →</button></div>
+ </section>
+
+ <!-- AGREEMENT -->
+ <section class="page" id="agreement">
+  <div class="eyebrow">Module 08 · Ownership and action</div>
+  <h2>My Personal Transformation Agreement</h2>
+  <p class="intro">Reflection becomes meaningful when it leads to practical action. Identify what you want to change and how you will work towards it.</p>
+  <div class="callout">This is a personal commitment, not a punishment or a promise to become perfect. Progress requires consistency, honesty, support and the willingness to learn from setbacks.</div>
+  <div class="panel">
+   <h3>My five priority changes</h3>
+   <p class="muted">Identify five specific changes. Make them realistic and within your influence.</p>
+   <div id="goalFields"></div>
+   <div class="actions"><button class="btn light small" onclick="addGoal()">+ Add another commitment</button></div>
+  </div>
+  <div class="panel">
+   <h3>My practical commitments</h3>
+   <div class="field"><label class="field-label">Which change will I begin immediately?</label><textarea data-key="agreement_immediate"></textarea></div>
+   <div class="field"><label class="field-label">What support do I need from my family, teachers or programme facilitators?</label><textarea data-key="agreement_support"></textarea></div>
+   <div class="field"><label class="field-label">How will I measure my progress?</label><textarea data-key="agreement_measure"></textarea></div>
+   <div class="field"><label class="field-label">What will I do when I encounter difficulties or setbacks?</label><textarea data-key="agreement_setbacks"></textarea></div>
+   <div class="field"><label class="field-label">How will I demonstrate that I am changing through my actions?</label><textarea data-key="agreement_evidence"></textarea></div>
+   <div class="field"><label class="field-label">What is one thing I want my family to notice about my behaviour in the coming month?</label><textarea data-key="agreement_family"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>My personal statement</h3>
+   <div class="field"><label class="field-label">Complete this statement in your own words: "From this point forward, I choose to..."</label><textarea data-key="agreement_statement" style="min-height:120px"></textarea></div>
+   <div class="field"><label class="option"><input type="checkbox" data-key="agreement_acknowledge" value="Yes"> I have read my reflections and understand that meaningful change requires consistent action.</label></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('agreement');showPage('programme')">Save and continue →</button></div>
+ </section>
+
+ <!-- PROGRAMME -->
+ <section class="page" id="programme">
+  <div class="eyebrow">Programme preparation · 2–6 January 2027</div>
+  <h2>Prepare for the Five-Day Programme</h2>
+  <p class="intro">Your self-assessment prepares you for five days of structured reflection, counselling, personal development and academic renewal.</p>
+  <div class="panel">
+   <div class="day-row"><div class="day-date">DAY 01<br>02 JAN</div><div><div class="day-title">Understanding Myself</div><div class="day-desc">Identity, personal history, strengths, challenges and initial assessment.</div></div><span class="tag">Discover</span></div>
+   <div class="day-row"><div class="day-date">DAY 02<br>03 JAN</div><div><div class="day-title">Rebuilding Myself</div><div class="day-desc">Personal responsibility, behavioural patterns, discipline and self-management.</div></div><span class="tag">Understand</span></div>
+   <div class="day-row"><div class="day-date">DAY 03<br>04 JAN</div><div><div class="day-title">Reclaiming My Education</div><div class="day-desc">Academic history, learning needs, study habits and educational recovery.</div></div><span class="tag">Rebuild</span></div>
+   <div class="day-row"><div class="day-date">DAY 04<br>05 JAN</div><div><div class="day-title">Relationships, Trust & Direction</div><div class="day-desc">Friendships, peer influence, family communication and healthy relationships.</div></div><span class="tag">Reconnect</span></div>
+   <div class="day-row"><div class="day-date">DAY 05<br>06 JAN</div><div><div class="day-title">My Future, My Responsibility</div><div class="day-desc">Personal development goals, educational direction and long-term commitments.</div></div><span class="tag">Realise</span></div>
+  </div>
+  <div class="panel">
+   <h3>Questions I want to discuss during the programme</h3>
+   <div class="field"><label class="field-label">What are the three most important things I want to understand about myself?</label><textarea data-key="programme_questions"></textarea></div>
+   <div class="field"><label class="field-label">What questions do I want to ask the facilitators?</label><textarea data-key="programme_facilitators"></textarea></div>
+   <div class="field"><label class="field-label">What am I nervous or uncertain about?</label><textarea data-key="programme_nervous"></textarea></div>
+   <div class="field"><label class="field-label">What do I hope will be different after five days?</label><textarea data-key="programme_expectation"></textarea></div>
+  </div>
+  <div class="panel">
+   <h3>My readiness checklist</h3>
+   <div id="readiness"></div>
+  </div>
+  <div class="actions"><button class="btn gold" onclick="completeModule('programme')">Save my preparation</button><button class="btn light" onclick="showPage('report')">View my reflection report →</button></div>
+ </section>
+
+ <!-- REPORT -->
+ <section class="page" id="report">
+  <div class="eyebrow">Personal reflection record</div>
+  <h2>My Reflection Report</h2>
+  <p class="intro">A summary of the reflections you have recorded. This report is based on your own responses and is not a clinical assessment or a judgement of your character.</p>
+  <div class="panel" id="reportContent">
+   <div class="report-block"><strong>Participant</strong><p id="reportName">Gift</p></div>
+   <div class="report-block"><strong>Programme reference</strong><p>AP-001 · 2–6 January 2027</p></div>
+   <div id="reportSections"></div>
+  </div>
+  <div class="actions no-print">
+   <button class="btn gold" onclick="buildReport();window.print()">Print / Save as PDF</button>
+   <button class="btn light" onclick="exportData()">Export my responses</button>
+   <button class="btn outline" onclick="showPage('home')">Return to dashboard</button>
+  </div>
+  <div class="warning">This report contains personal reflections. Do not share it with people who are not authorised to receive it. Printing or exporting creates another copy that you must protect.</div>
+ </section>
+
+ <div class="footer-note">AAMUSH TECHNOLOGIES · AAMUSH PATHWAYS · Student Self-Discovery Portal · Version 1.0<br>Independent programme environment · Demonstration prototype · Not a clinical record system.</div>
+ </div>
+</main>
+
+<script>
+const STORE="aamush_pathways_student_self_discovery_v1";
+const moduleInfo=[
+ {id:"identity",title:"Meet Yourself",icon:"◉",desc:"Discover your identity, strengths, challenges and present reality."},
+ {id:"academic",title:"My Academic Journey",icon:"▦",desc:"Understand your educational history and the turning points in your studies."},
+ {id:"behaviour",title:"My Decisions and Behaviour",icon:"◇",desc:"Examine habits, decisions, accountability and personal discipline."},
+ {id:"friends",title:"My Friends and Social Environment",icon:"♧",desc:"Understand friendships, peer influence and healthy boundaries."},
+ {id:"family",title:"My Family and Responsibilities",icon:"♡",desc:"Reflect on relationships, trust and family responsibilities."},
+ {id:"emotional",title:"My Emotional World",icon:"◎",desc:"Recognise feelings, personal difficulties and support needs."},
+ {id:"future",title:"My Dreams and Future",icon:"✧",desc:"Explore ambitions, educational direction and future possibilities."},
+ {id:"agreement",title:"My Transformation Agreement",icon:"⚑",desc:"Establish practical commitments and measurable changes."},
+ {id:"programme",title:"Five-Day Preparation",icon:"▤",desc:"Prepare questions and expectations for the intervention."}
+];
+let data={};
+let completed=[];
+let goals=["","","","",""];
+let ready=[false,false,false,false,false];
+let saveTimer;
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE)||"{}");
+ data=saved.data||{};
+ completed=saved.completed||[];
+ goals=saved.goals||goals;
+ ready=saved.ready||ready;
+}catch(e){data={};}
+function persist(){
+ try{
+  localStorage.setItem(STORE,JSON.stringify({data,completed,goals,ready,updated:new Date().toISOString()}));
+  document.getElementById("saveStatus").textContent="● Saved on this device";
+ }catch(e){
+  document.getElementById("saveStatus").textContent="Save unavailable — export your responses";
+ }
+ updateDashboard();
+}
+function getValue(key){return data[key]??""}
+function setValue(key,value){data[key]=value;persist()}
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const active=moduleInfo.find(m=>m.id===id);
+ document.getElementById("breadcrumb").textContent="AAMUSH PATHWAYS / "+(active?active.title.toUpperCase():"STUDENT DASHBOARD");
+ if(id==="report")buildReport();
+ document.getElementById("sidebar").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function bindFields(){
+ document.querySelectorAll("[data-key]").forEach(el=>{
+  const key=el.dataset.key;
+  if(el.type==="checkbox"){
+   el.checked=!!getValue(key);
+   el.addEventListener("change",()=>setValue(key,el.checked));
+  }else if(el.type==="radio"){
+   el.checked=getValue(key)===el.value;
+   el.addEventListener("change",()=>{if(el.checked)setValue(key,el.value)});
+  }else{
+   el.value=getValue(key);
+   el.addEventListener("input",()=>{
+    data[key]=el.value;
+    document.getElementById("saveStatus").textContent="● Saving...";
+    clearTimeout(saveTimer);saveTimer=setTimeout(persist,250);
+   });
+  }
+ });
+}
+const ratingSets={
+ identity:[
+  ["Discipline","discipline"],["Honesty","honesty"],["Responsibility","responsibility"],
+  ["Respect","respect"],["Self-control","selfcontrol"],["Confidence","confidence"],
+  ["Determination","determination"],["Commitment to education","educationcommit"],
+  ["Decision-making","decisionmaking"],["Willingness to accept correction","correction"]
+ ],
+ behaviour:[
+  ["Thinking before acting","thinkbefore"],["Keeping promises","promises"],
+  ["Accepting responsibility","acceptresponsibility"],["Managing my time","managetime"],
+  ["Completing tasks","completetasks"],["Controlling impulses","impulsecontrol"]
+ ],
+ friends:[
+  ["My friends respect my ambitions","friendambition"],["I can say no to peer pressure","friendno"],
+  ["My friendships support my education","friendeducation"],
+  ["I choose friends thoughtfully","friendchoice"],["I am a positive influence","friendpositive"]
+ ]
+};
+function renderRatings(){
+ Object.keys(ratingSets).forEach(group=>{
+  const target=document.getElementById(group+"Ratings");
+  if(!target)return;
+  target.innerHTML=ratingSets[group].map(([label,key])=>`
+   <div class="question"><label>${label}</label>
+    <div class="rating-row">
+     <input type="range" min="1" max="10" step="1" data-rating="${key}" value="${getValue("rating_"+key)||5}">
+     <span class="rating-value" id="value_${key}">${getValue("rating_"+key)||5}/10</span>
+    </div><div class="rating-ends"><span>Needs improvement</span><span>Consistent strength</span></div>
+    <div style="margin-top:9px"><label class="hint">What makes you give yourself this rating?</label>
+    <textarea data-key="explain_${key}" placeholder="Explain your rating...">${getValue("explain_"+key)}</textarea></div>
+   </div>`).join("");
+  target.querySelectorAll("[data-rating]").forEach(el=>{
+   el.addEventListener("input",()=>{
+    const key=el.dataset.rating;data["rating_"+key]=el.value;
+    document.getElementById("value_"+key).textContent=el.value+"/10";persist();
+   });
+  });
+  target.querySelectorAll("[data-key]").forEach(el=>{
+   el.addEventListener("input",()=>{data[el.dataset.key]=el.value;persist()});
+  });
+ });
+}
+function renderGoals(){
+ const host=document.getElementById("goalFields");
+ host.innerHTML=goals.map((g,i)=>`
+ <div class="question">
+  <label>Priority change ${i+1}</label>
+  <textarea data-goal="${i}" placeholder="The change I want to make...">${escapeHTML(g)}</textarea>
+ </div>`).join("");
+ host.querySelectorAll("[data-goal]").forEach(el=>el.addEventListener("input",()=>{
+  goals[+el.dataset.goal]=el.value;persist();
+ }));
+}
+function addGoal(){goals.push("");renderGoals();persist()}
+function renderReadiness(){
+ const labels=[
+ "I understand that this programme is an opportunity to learn about myself.",
+ "I am willing to reflect honestly on my decisions and experiences.",
+ "I am prepared to listen and consider different perspectives.",
+ "I understand that I can ask for support when something is difficult.",
+ "I am willing to work towards realistic personal and academic goals."
+ ];
+ document.getElementById("readiness").innerHTML=labels.map((s,i)=>`
+ <div class="question"><label class="option"><input type="checkbox" data-ready="${i}" ${ready[i]?"checked":""}> ${s}</label></div>`).join("");
+ document.querySelectorAll("[data-ready]").forEach(el=>el.addEventListener("change",()=>{
+  ready[+el.dataset.ready]=el.checked;persist();
+ }));
+}
+function completeModule(id){
+ if(!completed.includes(id))completed.push(id);
+ persist();
+ alert("Your progress has been saved. You can return to any section and update your reflections.");
+}
+function countAnswers(){
+ return Object.values(data).filter(v=>typeof v==="string"&&v.trim().length>0).length;
+}
+function updateDashboard(){
+ const count=completed.length;
+ document.getElementById("completedCount").textContent=count+"/9";
+ document.getElementById("mainProgress").style.width=(count/9*100)+"%";
+ document.getElementById("answerCount").textContent=countAnswers();
+ document.getElementById("goalCount").textContent=goals.filter(g=>g.trim()).length;
+ document.getElementById("welcomeName").textContent="Welcome, "+(getValue("studentName")||"Gift")+".";
+ moduleInfo.forEach(m=>{
+  const card=document.querySelector('[data-module="'+m.id+'"]');
+  if(card){
+   const status=card.querySelector(".module-status");
+   status.textContent=completed.includes(m.id)?"Completed":"Not yet marked complete";
+  }
+ });
+}
+function renderCards(){
+ document.getElementById("moduleCards").innerHTML=moduleInfo.map(m=>`
+ <div class="card module-card" data-module="${m.id}">
+  <div class="symbol">${m.icon}</div><h3>${m.title}</h3><p>${m.desc}</p>
+  <span class="module-status tag">${completed.includes(m.id)?"Completed":"Not yet marked complete"}</span>
+  <button class="btn light small" onclick="showPage('${m.id}')">Open section →</button>
+ </div>`).join("");
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function buildReport(){
+ const sections=[
+ ["My identity",["identity_description","identity_strengths","identity_improvements","identity_mirror","identity_truth"]],
+ ["My academic journey",["academic_form1","academic_success","academic_turning","academic_causes","academic_avoid","academic_different","academic_rebuild","timeline_form1","timeline_begin","timeline_middle","timeline_end","timeline_transition","timeline_present","turning_mistake","turning_recovery"]],
+ ["My decisions and behaviour",["behaviour_habits","behaviour_responsibility","account_decision","account_context","account_consequences","account_learning","account_change"]],
+ ["My friends and environment",["friends_people","friends_pressure","friends_education","friends_boundaries","friends_future"]],
+ ["My family and responsibilities",["family_sacrifices","family_trust","family_rebuild","family_question_one","family_question_two"]],
+ ["My emotional world",["emotion_happy","emotion_worry","emotion_support","private_subject"]],
+ ["My dreams and future",["future_person","future_career","future_qualifications","future_habits","future_letter"]],
+ ["My transformation agreement",["agreement_immediate","agreement_support","agreement_measure","agreement_evidence","agreement_statement"]],
+ ["Five-day preparation",["programme_questions","programme_facilitators","programme_expectation"]]
+ ];
+ const labels={
+ identity_description:"How I describe myself",identity_strengths:"My strengths",
+ identity_improvements:"Areas for improvement",identity_mirror:"My honest self-reflection",
+ identity_truth:"A truth I have been avoiding",
+ academic_form1:"My Form One experience",academic_success:"What helped me succeed",
+ academic_turning:"When I noticed a change",academic_causes:"Possible contributing factors",
+ academic_avoid:"Study avoidance",academic_different:"What I could have done differently",
+ academic_rebuild:"My academic recovery needs",timeline_form1:"Form One",
+ timeline_begin:"Beginning of Form Two",timeline_middle:"Middle of Form Two",
+ timeline_end:"End of Form Two",timeline_transition:"School transitions",
+ timeline_present:"My present position",turning_mistake:"A decision I regret",
+ turning_recovery:"My recovery plan",behaviour_habits:"Habits requiring attention",
+ behaviour_responsibility:"Responsibility",account_decision:"A decision I regret",
+ account_context:"Circumstances and influences",account_consequences:"Consequences",
+ account_learning:"What I learned",account_change:"What I will do differently",
+ friends_people:"My social environment",friends_pressure:"Peer pressure",
+ friends_education:"Friendship and education",friends_boundaries:"My boundaries",
+ friends_future:"The friends I need",family_sacrifices:"Family support",
+ family_trust:"Trust",family_rebuild:"Rebuilding trust",
+ family_question_one:"My response to my mother",family_question_two:"Actions to rebuild trust",
+ emotion_happy:"My present wellbeing",emotion_worry:"My concerns",
+ emotion_support:"Support I need",private_subject:"Private discussion request",
+ future_person:"My future identity",future_career:"Career interests",
+ future_qualifications:"Qualifications",future_habits:"Habits to develop",
+ future_letter:"My message to my future self",
+ agreement_immediate:"Immediate change",agreement_support:"Support required",
+ agreement_measure:"Measuring progress",agreement_evidence:"Evidence of change",
+ agreement_statement:"My personal statement",programme_questions:"Questions for the programme",
+ programme_facilitators:"Questions for facilitators",
+ programme_expectation:"My programme expectations"
+ };
+ let html="";
+ sections.forEach(([title,keys])=>{
+  const items=keys.filter(k=>String(getValue(k)).trim());
+  if(!items.length)return;
+  html+=`<div class="report-block"><strong>${title}</strong>`;
+  items.forEach(k=>html+=`<p style="margin:9px 0 3px"><b>${labels[k]||k}</b></p><p>${escapeHTML(getValue(k))}</p>`);
+  html+="</div>";
+ });
+ const ratings=Object.keys(data).filter(k=>k.startsWith("rating_"));
+ if(ratings.length){
+  html+='<div class="report-block"><strong>My self-ratings</strong>';
+  ratings.forEach(k=>html+=`<p>${escapeHTML(k.replace("rating_","").replaceAll("_"," "))}: ${escapeHTML(data[k])}/10</p>`);
+  html+="</div>";
+ }
+ html+=`<div class="report-block"><strong>My priority commitments</strong>`;
+ goals.forEach((g,i)=>{if(g.trim())html+=`<p>${i+1}. ${escapeHTML(g)}</p>`});
+ html+="</div>";
+ document.getElementById("reportSections").innerHTML=html||'<p class="empty">No reflections have been recorded yet.</p>';
+ document.getElementById("reportName").textContent=getValue("studentName")||"Gift";
+}
+function exportData(){
+ const payload={platform:"AAMUSH PATHWAYS Student Self-Discovery Portal",version:"1.0",participant:getValue("studentName")||"Gift",reference:"AP-001",programme:"2–6 January 2027",exported:new Date().toISOString(),responses:data,completedModules:completed,commitments:goals,readiness:ready};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="AAMUSH-PATHWAYS-Student-Reflection.json";a.click();
+ URL.revokeObjectURL(url);
+}
+renderCards();
+renderRatings();
+renderGoals();
+renderReadiness();
+bindFields();
+updateDashboard();
+</script>
+</body>
+</html>
