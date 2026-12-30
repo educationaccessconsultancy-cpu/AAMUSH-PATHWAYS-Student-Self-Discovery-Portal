@@ -743,12 +743,19 @@ function completeModule(id){
 function countAnswers(){
  return Object.values(data).filter(v=>typeof v==="string"&&v.trim().length>0).length;
 }
+
 function updateDashboard(){
  const count=completed.length;
  document.getElementById("completedCount").textContent=count+"/9";
  document.getElementById("mainProgress").style.width=(count/9*100)+"%";
  document.getElementById("answerCount").textContent=countAnswers();
- document.getElementById("goalCount").textContent=goals.filter(g=>g.trim()).length;
+
+ const commitmentCount=Array.isArray(goals)
+  ? goals.filter(g=>typeof g==="string" && g.trim().length>0).length
+  : 0;
+
+ document.getElementById("goalCount").textContent=commitmentCount;
+
  document.getElementById("welcomeName").textContent="Welcome, "+(getValue("studentName")||"Gift")+".";
  moduleInfo.forEach(m=>{
   const card=document.querySelector('[data-module="'+m.id+'"]');
@@ -758,6 +765,7 @@ function updateDashboard(){
   }
  });
 }
+
 function renderCards(){
  document.getElementById("moduleCards").innerHTML=moduleInfo.map(m=>`
  <div class="card module-card" data-module="${m.id}">
