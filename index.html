@@ -1111,6 +1111,51 @@ function respondToMentor(){
  input.value="";
 }
 
+function renderMentorConversationHistory(){
+ const container=document.getElementById("mentor_conversation_messages");
+ if(!container) return;
+
+ const storageKey="aamush_pathways_mentor_conversation_v1";
+ let conversation=[];
+
+ try{
+  conversation=JSON.parse(localStorage.getItem(storageKey))||[];
+  if(!Array.isArray(conversation)) conversation=[];
+ }catch(error){
+  conversation=[];
+ }
+
+ container.replaceChildren();
+
+ if(conversation.length===0){
+  container.textContent="No previous conversations yet.";
+  return;
+ }
+
+ conversation.forEach(item=>{
+  const entry=document.createElement("div");
+  const speaker=document.createElement("strong");
+  const message=document.createElement("p");
+
+  speaker.textContent=item.type==="student"?"You":"Your Mentor";
+  message.textContent=item.message||"";
+
+  entry.appendChild(speaker);
+  entry.appendChild(message);
+
+  if(item.timestamp){
+   const date=document.createElement("small");
+   const parsedDate=new Date(item.timestamp);
+   date.textContent=Number.isNaN(parsedDate.getTime())
+    ?""
+    :parsedDate.toLocaleString();
+   entry.appendChild(date);
+  }
+
+  container.appendChild(entry);
+ });
+}
+
 
 renderCards();
 renderRatings();
